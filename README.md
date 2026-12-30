@@ -17,6 +17,21 @@ The register settings and the receive method come from a weather station receive
 
 Not covered: FSK, packet and buffer mode, the FIFO, and frequencies below 500 MHz. For these you can load a register export from the vendor tool RFPDK with `loadConfig()`.
 
+## Installation
+
+**PlatformIO**, in `platformio.ini`:
+
+```ini
+[env:d1_mini]
+platform = espressif8266
+board = d1_mini
+framework = arduino
+monitor_speed = 115200
+lib_deps = https://github.com/NiklasVoigt/CMT2219A.git#v0.1.0
+```
+
+**Arduino IDE**: download this repository as ZIP, then *Sketch > Include Library > Add .ZIP Library*.
+
 ## Wiring
 
 The module runs on 3.3 V. **Its inputs do not tolerate 5 V: on a 5 V board use level shifters.**
