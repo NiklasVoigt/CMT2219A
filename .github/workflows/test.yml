@@ -1,0 +1,20 @@
+name: test
+on: [push, pull_request]
+jobs:
+  pc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++11 -Wall -Wextra -Isrc -o t test/test.cpp && ./t
+      - run: g++ -std=c++11 -Wall -Wextra -Isrc -Itest/stub -o t test/test_driver.cpp src/CMT2219A.cpp && ./t
+  boards:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        board: [d1_mini, esp32dev, uno]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install platformio
+      - run: for e in examples/*/*.ino; do pio ci --lib=. --board=${{ matrix.board }} "$e" || exit 1; done
