@@ -57,6 +57,16 @@ int main() {
     }
     CHECK(ok >= 190);
 
+    ok = 0;                                // after the packet a pause, then noise: no idle time for finish()
+    for (int t = 0; t < 200; t++) {
+        int m = pulses(rec[0], q, 0); bool hit = false;
+        for (int i = 0; i < 300; i++) d.add((uint16_t)(50 + rand() % 3000), i & 1, r);
+        for (int i = 0; i < m; i++) hit |= d.add((uint16_t)abs(q[i]), q[i] > 0, r);
+        hit |= d.add(9000 + rand() % 9000, false, r);
+        ok += hit && r.temperature10 == 71;
+    }
+    CHECK(ok >= 190);
+
     int wrong = 0;                         // every single flipped bit must be noticed
     for (int b = 8; b < 88; b++) {
         uint8_t m[11]; memcpy(m, rec[0], 11); m[b / 8] ^= 0x80 >> b % 8;

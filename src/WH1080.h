@@ -25,7 +25,7 @@ class WH1080 {
 public:
     // Feed pulses one by one. true: a packet with a valid CRC is complete.
     bool add(uint16_t us, bool high, WH1080Reading &out) {
-        if (us > 7000) { reset(); return false; }         // silence
+        if (us > 7000) return finish(out);                 // silence: the pulse before it was the last bit
         if (us < 200) { glitch_ += us; return false; }
         if (glitch_ && high == lastHigh_) {               // a spike split one pulse in two
             lastUs_ += glitch_ + us;

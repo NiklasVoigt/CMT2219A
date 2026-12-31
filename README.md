@@ -13,7 +13,7 @@ It receives OOK in *direct mode*: the chip puts the demodulated signal on DOUT, 
 
 ## Status
 
-The register settings and the receive method come from a weather station receiver (ESP8266, RFM219S, 868 MHz) that is in daily use. **This library is a rewrite of that code. So far it has been compiled for ESP8266, ESP32 and AVR and tested against a simulated chip on a PC, but it has not been run on a real module yet.** Reports are welcome.
+Tested on a WEMOS D1 mini (ESP8266) with an RFM219S at 868 MHz: register access, all settings, sleep and wake-up, and reception of a weather station. With hardware SPI and with three plain pins it received all 8 transmissions in 6.5 minutes. The library compiles for ESP32 and AVR but has not been run on them yet, nor at 915 MHz. Reports are welcome.
 
 Not covered: FSK, packet and buffer mode, the FIFO, and frequencies below 500 MHz. For these you can load a register export from the vendor tool RFPDK with `loadConfig()`.
 
@@ -27,7 +27,7 @@ platform = espressif8266
 board = d1_mini
 framework = arduino
 monitor_speed = 115200
-lib_deps = https://github.com/NiklasVoigt/CMT2219A.git#v0.1.0
+lib_deps = https://github.com/NiklasVoigt/CMT2219A.git#v0.1.1
 ```
 
 **Arduino IDE**: download this repository as ZIP, then *Sketch > Include Library > Add .ZIP Library*.
@@ -50,6 +50,8 @@ The chip has a single data pin. With three plain pins (the default in the exampl
 CMT2219A radio(CSB, DOUT, SCL, SDA);   // three pins
 CMT2219A radio(CSB, DOUT);             // hardware SPI
 ```
+
+Reading `rssi()` over three plain pins raised the measured noise level by 8 to 16 steps in our setup, reception did not suffer.
 
 ## Use
 

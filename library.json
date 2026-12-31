@@ -1,6 +1,6 @@
 {
   "name": "CMT2219A",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Driver for the CMOSTEK CMT2219A receiver (HopeRF RFM219S): OOK in direct mode, 500 to 960 MHz",
   "keywords": ["cmt2219a", "rfm219s", "receiver", "ook", "868mhz", "915mhz", "wh1080"],
   "repository": {"type": "git", "url": "https://github.com/NiklasVoigt/CMT2219A.git"},
